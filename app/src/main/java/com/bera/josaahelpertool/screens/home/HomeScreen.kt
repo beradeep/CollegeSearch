@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import coil.compose.AsyncImage
+import com.bera.josaahelpertool.R
 import com.bera.josaahelpertool.models.ui.TopHalfItem
 import com.bera.josaahelpertool.navigation.Routes
 import com.bera.josaahelpertool.ui.theme.rubikFamily
@@ -346,6 +347,14 @@ fun TopHalf(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
     ) {
+        // Local placeholder behind the pager: shown while the remote images
+        // are still empty/loading instead of a blank box that then pops in.
+        Image(
+            painter = painterResource(id = R.drawable.iitbombay),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize()
+        )
         if (topHalfItems.isNotEmpty()) {
             HorizontalPager(state = pagerState, key = { topHalfItems[it].imageUrl }) { index ->
                 GlideImage(

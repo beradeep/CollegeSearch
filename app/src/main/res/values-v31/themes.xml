@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Native Android 12+ splash: background/icon only. The same theme stays
+         applied after the splash, and windowBackground already matches it. -->
+    <style name="Theme.CollegeSearch.Splash" parent="Theme.CollegeSearch">
+        <item name="android:windowSplashScreenBackground">@color/window_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+    </style>
+</resources>

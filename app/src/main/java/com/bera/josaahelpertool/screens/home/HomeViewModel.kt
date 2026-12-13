@@ -99,7 +99,9 @@ class HomeViewModel @Inject constructor(
 
     var quote by mutableStateOf("")
     var author by mutableStateOf("")
-    var isQuoteLoading by mutableStateOf(false)
+    // Start in the loading state: getQuotes() runs in init, so starting at
+    // false first showed the empty quote and then flashed to the shimmer.
+    var isQuoteLoading by mutableStateOf(true)
         private set
 
     init {

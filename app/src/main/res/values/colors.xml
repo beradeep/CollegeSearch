@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <!-- Matches md_theme_light_surface/background in ui/theme/Color.kt so the
+         window, splash screen and first Compose frame are the same color. -->
+    <color name="window_background">#FDFCFF</color>
+</resources>
