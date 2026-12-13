@@ -24,6 +24,9 @@ class ConnectivityObserver(context: Context) {
 
     fun observe(): Flow<ConnectivityStatus> {
         return callbackFlow {
+            // Emit the current status immediately so collectors do not have to
+            // guess an initial value (which caused a flash on cold start).
+            trySend(status())
             val callback = object: ConnectivityManager.NetworkCallback() {
                 override fun onAvailable(network: Network) {
                     super.onAvailable(network)

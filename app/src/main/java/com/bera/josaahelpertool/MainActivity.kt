@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import com.bera.josaahelpertool.navigation.Navigation
 import com.bera.josaahelpertool.network.connectivity.ConnectivityObserver
@@ -34,25 +35,21 @@ class MainActivity : ComponentActivity() {
             CollegeSearchTheme {
 
                 val status by connectivityObserver.observe()
-                    .collectAsState(initial = ConnectivityStatus.Unavailable)
+                    .collectAsState(initial = ConnectivityStatus.Unknown)
+                // Re-check only when connectivity changes, not on every recomposition.
+                val hasHttpCache = remember(status) {
+                    File(applicationContext.cacheDir, "http-cache").exists()
+                }
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                 ) {
-                    when(status) {
-                        ConnectivityStatus.Available -> Navigation()
-                        else -> {
-                            val cacheDir: File = applicationContext.cacheDir
-                            if (cacheDir.exists()) {
-                                val httpCacheDir = File(cacheDir, "http-cache")
-                                if (httpCacheDir.exists()) {
-                                    Navigation()
-                                } else {
-                                    NetworkErrorScreen(isVisible = true)
-                                }
-                            } else {
-                                NetworkErrorScreen(isVisible = true)
-                            }
-                        }
+                    when {
+                        // No status yet on cold start: show nothing (the window
+                        // background matches the surface) instead of flashing the
+                        // error screen or creating/disposing Navigation().
+                        status == ConnectivityStatus.Unknown -> Unit
+                        status == ConnectivityStatus.Available || hasHttpCache -> Navigation()
+                        else -> NetworkErrorScreen(isVisible = true)
                     }
                 }
             }
